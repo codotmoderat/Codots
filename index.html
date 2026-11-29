@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{margin:0;background:#0f172a;font-family:sans-serif;padding:10px;overflow-x:hidden}
+.marquee{white-space:nowrap;overflow:hidden;background:#1e293b;border-radius:10px;padding:6px}
+.marquee span{display:inline-block;font-size:22px;font-weight:900;animation:jalan 5s linear infinite,warna 2s infinite}
+@keyframes jalan{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+@keyframes warna{0%{color:#f472b6}20%{color:#facc15}40%{color:#22d3ee}60%{color:#a78bfa}80%{color:#4ade80}100%{color:#f472b6}}
+.atas{height:50vh}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:8px}
+button{padding:7px 2px;border:none;border-radius:10px;color:white;font-weight:bold;font-size:11px;line-height:1.2}
+button b{font-size:13px;display:block}
+.bawah{height:50vh;border:2px dashed #334155;border-radius:12px;margin-top:10px;display:flex;align-items:center;justify-content:center;color:#475569;font-size:13px}
+</style></head><body>
+<div class="atas">
+<div class="marquee"><span>*** C O D O T S *** C O D O T S ***</span></div>
+<div class="grid"><button style="background:#ef4444" onclick="alert('Lu pencet No.1 - HOME')"><b>1</b> HOME</button><button style="background:#f97316" onclick="alert('Lu pencet No.2 - FILE HERMES')"><b>2</b> FILE HERMES</button><button style="background:#f59e0b" onclick="alert('Lu pencet No.3 - DOWNLOAD')"><b>3</b> DOWNLOAD</button><button style="background:#eab308" onclick="alert('Lu pencet No.4 - MUSIK')"><b>4</b> MUSIK</button><button style="background:#84cc16" onclick="alert('Lu pencet No.5 - VIDEO')"><b>5</b> VIDEO</button><button style="background:#22c55e" onclick="alert('Lu pencet No.6 - GALERI')"><b>6</b> GALERI</button><button style="background:#10b981" onclick="alert('Lu pencet No.7 - GAME')"><b>7</b> GAME</button><button style="background:#14b8a6" onclick="alert('Lu pencet No.8 - CHAT')"><b>8</b> CHAT</button><button style="background:#06b6d4" onclick="alert('Lu pencet No.9 - SETTING')"><b>9</b> SETTING</button><button style="background:#3b82f6" onclick="alert('Lu pencet No.10 - PROFIL')"><b>10</b> PROFIL</button><button style="background:#6366f1" onclick="alert('Lu pencet No.11 - KAMERA')"><b>11</b> KAMERA</button><button style="background:#8b5cf6" onclick="alert('Lu pencet No.12 - CATATAN')"><b>12</b> CATATAN</button><button style="background:#d946ef" onclick="alert('Lu pencet No.13 - KALENDER')"><b>13</b> KALENDER</button><button style="background:#ec4899" onclick="alert('Lu pencet No.14 - BROWSER')"><b>14</b> BROWSER</button><button style="background:#64748b" onclick="alert('Lu pencet No.15 - KELUAR')"><b>15</b> KELUAR</button></div>
+</div>
+<div class="bawah">KOSONG - MAU DIISI NANTI</div>
+</body></html>
