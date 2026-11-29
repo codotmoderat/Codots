@@ -1,79 +1,74 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>CODOTS</title><style>
-body{margin:0;background:#0f172a;font-family:Arial,sans-serif;color:white}
-.marquee{white-space:nowrap;overflow:hidden;background:#1e293b;padding:12px 0}
-.marquee span{display:inline-block;font-size:28px;font-weight:900;letter-spacing:5px;animation:jalan 8s linear infinite, warna 3s infinite}
-@keyframes jalan{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-@keyframes warna{0%{color:#f472b6}20%{color:#facc15}40%{color:#4ade80}60%{color:#38bdf8}80%{color:#a78bfa}100%{color:#f472b6}}
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CODOTS</title><style>
+body{margin:0;background:#0f172a;color:#fff;font-family:Arial}
+.marquee{overflow:hidden;background:#1e293b;padding:12px 0;white-space:nowrap}
+.marquee span{display:inline-block;font-size:26px;font-weight:900;animation:j 8s linear infinite}
+@keyframes j{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}
-button{padding:8px 2px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;font-size:13px}
-button b{display:block}
-.bawah{border:2px dashed #334155;margin:8px;border-radius:12px;padding:12px;min-height:300px;overflow:auto}
-input,textarea{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:none;box-sizing:border-box}
-.btn{padding:8px 14px;width:auto}
-.tab{display:flex;gap:6px;margin:10px 0;overflow:auto}
-.tab button{background:#334155;padding:8px 14px;white-space:nowrap}
-.tab button.aktif{background:#22c55e}
-.galeri-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.item{background:#1e293b;border-radius:12px;padding:8px;text-align:center}
-.item img,.item video{width:100%;border-radius:8px}
-.item audio{width:100%}
-.item p{font-size:12px;margin:6px 0;word-break:break-all}
-.item a{display:inline-block;background:#f59e0b;color:white;padding:6px 12px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:bold;margin:2px}
-.item button.hapus{background:#ef4444;padding:6px 12px;font-size:12px;margin:2px}
+.m{padding:10px 2px;border:0;border-radius:10px;color:#fff;font-weight:bold;font-size:13px}
+.b{border:2px dashed #334155;margin:8px;border-radius:12px;padding:12px;min-height:280px}
+input,textarea{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:0;box-sizing:border-box}
+.btn{padding:9px 14px;width:auto;border:0;border-radius:8px;color:#fff;font-weight:bold}
+.tab{display:flex;gap:6px;margin:10px 0}
+.tab button{background:#334155;padding:8px 10px;border:0;border-radius:8px;color:#fff}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.it{background:#1e293b;border-radius:12px;padding:8px;text-align:center}
+.it img,.it video{width:100%;border-radius:8px}.it audio{width:100%}
+.it a{display:inline-block;background:#f59e0b;color:#fff;padding:6px 10px;border-radius:8px;text-decoration:none;font-size:12px}
 </style></head><body>
 <div class="marquee"><span>*** C O D O T S ***</span></div>
 <div class="grid">
-<button style="background:#ef4444" onclick="tampil('home')"><b>1</b>HOME</button>
-<button style="background:#f97316" onclick="tampil('hermes')"><b>2</b>FILE HERMES</button>
-<button style="background:#f59e0b" onclick="tampil('download')"><b>3</b>DOWNLOAD</button>
-<button style="background:#22c55e" onclick="tampil('galeri')"><b>4</b>GALERI</button>
-<button style="background:#10b981" onclick="tampil('game')"><b>5</b>GAME</button>
-<button style="background:#14b8a6" onclick="tampil('chat')"><b>6</b>CHAT</button>
-<button style="background:#06b6d4" onclick="tampil('setting')"><b>7</b>SETTING</button>
-<button style="background:#3b82f6" onclick="tampil('profil')"><b>8</b>PROFIL</button>
-<button style="background:#6366f1" onclick="tampil('kamera')"><b>9</b>KAMERA</button>
-<button style="background:#a855f7" onclick="tampil('catatan')"><b>10</b>CATATAN</button>
-<button style="background:#d946ef" onclick="tampil('kalender')"><b>11</b>KALENDER</button>
-<button style="background:#ec4899" onclick="tampil('browser')"><b>12</b>BROWSER</button>
-<button style="background:#64748b" onclick="tampil('keluar')"><b>13</b>KELUAR</button>
+<button class="m" data-m="home" style="background:#ef4444">1 HOME</button>
+<button class="m" data-m="hermes" style="background:#f97316">2 HERMES</button>
+<button class="m" data-m="download" style="background:#f59e0b">3 DOWNLOAD</button>
+<button class="m" data-m="galeri" style="background:#22c55e">4 GALERI</button>
+<button class="m" data-m="game" style="background:#10b981">5 GAME</button>
+<button class="m" data-m="chat" style="background:#14b8a6">6 CHAT</button>
+<button class="m" data-m="setting" style="background:#06b6d4">7 SETTING</button>
+<button class="m" data-m="profil" style="background:#3b82f6">8 PROFIL</button>
+<button class="m" data-m="kamera" style="background:#6366f1">9 KAMERA</button>
+<button class="m" data-m="catatan" style="background:#a855f7">10 CATATAN</button>
+<button class="m" data-m="kalender" style="background:#d946ef">11 KALENDER</button>
+<button class="m" data-m="browser" style="background:#ec4899">12 BROWSER</button>
+<button class="m" data-m="keluar" style="background:#64748b">13 KELUAR</button>
 </div>
-<div class="bawah" id="isi"></div>
+<div class="b" id="isi"></div>
 <script>
-let galeriData = [
-  {nama:'Foto 1 - Pemandangan', tipe:'gambar', src:'https://picsum.photos/400/300?1'},
-  {nama:'Foto 2 - Alam', tipe:'gambar', src:'https://picsum.photos/400/301?2'},
-  {nama:'Video Contoh', tipe:'video', src:'https://www.w3schools.com/html/mov_bbb.mp4'},
-  {nama:'Musik Contoh', tipe:'musik', src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'},
-];
-let filterAktif = 'semua';
-function tampil(m){
-  let isi=document.getElementById('isi');
-  if(m=='home') isi.innerHTML='<h3>HOME</h3><p>Selamat datang di CODOTS! Menu 4 & 5 sudah digabung ke GALERI.</p>';
-  if(m=='hermes') isi.innerHTML='<h3>FILE HERMES</h3><input type=file><button class=btn style="background:#f97316" onclick="alert(\'File disimpan!\')">Simpan</button>';
-  if(m=='download') isi.innerHTML='<h3>DOWNLOAD</h3><p>Semua file di Galeri bisa di-download. Buka menu Galeri lalu klik tombol Download di bawah file.</p><button class=btn style="background:#f59e0b" onclick="tampil(\'galeri\')">Buka Galeri</button>';
-  if(m=='galeri') renderGaleri();
-  if(m=='game') isi.innerHTML='<h3>GAME Tebak Angka 1-10</h3><input type=number id=tebak placeholder="Masukkan angka"><button class=btn style="background:#10b981" onclick="cek()">Tebak!</button><p id=hasil></p>';
-  if(m=='chat') isi.innerHTML='<h3>CHAT</h3><div id=chatBox style="background:#1e293b;padding:10px;border-radius:8px">Halo! Tanya apa?</div><input id=pesan placeholder="Ketik pesan..."><button class=btn style="background:#14b8a6" onclick="kirim()">Kirim</button>';
-  if(m=='setting') isi.innerHTML='<h3>SETTING</h3><button class=btn style="background:#06b6d4" onclick="ganti()">Ganti Tema Terang/Gelap</button>';
-  if(m=='profil') isi.innerHTML='<h3>PROFIL</h3><input placeholder="Nama lu"><input placeholder="Umur"><input placeholder="Kota - Bogor"><button class=btn style="background:#3b82f6" onclick="alert(\'Profil disimpan!\')">Simpan</button>';
-  if(m=='kamera') isi.innerHTML='<h3>KAMERA</h3><button class=btn style="background:#6366f1" onclick="bukaKamera()">Buka Kamera</button><video id=cam autoplay playsinline style="display:none;width:100%"></video>';
-  if(m=='catatan') isi.innerHTML='<h3>CATATAN</h3><textarea id=cat rows=4>'+(localStorage.getItem('catatan')||'')+'</textarea><button class=btn style="background:#a855f7" onclick="localStorage.setItem(\'catatan\',document.getElementById(\'cat\').value);alert(\'Tersimpan!\')">Simpan</button>';
-  if(m=='kalender') isi.innerHTML='<h3>KALENDER</h3><input type=date><p>Hari ini: '+new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</p>';
-  if(m=='browser') isi.innerHTML='<h3>BROWSER</h3><input id=url placeholder="Ketik google.com"><button class=btn style="background:#ec4899" onclick="window.open(\'https://\'+document.getElementById(\'url\').value)">Buka</button>';
-  if(m=='keluar') if(confirm('Yakin mau keluar?')) isi.innerHTML='<h3>Kamu sudah keluar.</h3><p>Refresh untuk masuk lagi.</p>';
+let G=[{n:"Foto 1",t:"gambar",s:"https://picsum.photos/400/300?1"},{n:"Foto 2",t:"gambar",s:"https://picsum.photos/400/301?2"},{n:"Video",t:"video",s:"https://www.w3schools.com/html/mov_bbb.mp4"},{n:"Musik",t:"musik",s:"https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"}];
+let F="semua",isi=document.getElementById("isi");
+document.querySelectorAll(".m").forEach(b=>b.onclick=()=>tampil(b.dataset.m));
+  function tampil(m){
+if(m=="home")isi.innerHTML="<h3>HOME</h3><p>Selamat datang di CODOTS!</p>";
+if(m=="hermes")isi.innerHTML="<h3>HERMES</h3><input type=file><button class=btn style=background:#f97316 id=b1>Simpan</button>";
+if(m=="download")isi.innerHTML="<h3>DOWNLOAD</h3><p>Buka Galeri lalu klik Download.</p><button class=btn style=background:#f59e0b id=b2>Buka Galeri</button>";
+if(m=="galeri")galeri();
+if(m=="game")isi.innerHTML="<h3>GAME 1-10</h3><input type=number id=tb placeholder=Angka><button class=btn style=background:#10b981 id=b3>Tebak</button><p id=hs></p>";
+if(m=="chat")isi.innerHTML="<h3>CHAT</h3><div id=cb style=background:#1e293b;padding:10px;border-radius:8px>Halo!</div><input id=ps placeholder=Ketik...><button class=btn style=background:#14b8a6 id=b4>Kirim</button>";
+if(m=="setting")isi.innerHTML="<h3>SETTING</h3><button class=btn style=background:#06b6d4 id=b5>Ganti Tema</button>";
+if(m=="profil")isi.innerHTML="<h3>PROFIL</h3><input placeholder=Nama><input placeholder=Umur><input placeholder=Kota><button class=btn style=background:#3b82f6 id=b6>Simpan</button>";
+if(m=="kamera")isi.innerHTML="<h3>KAMERA</h3><button class=btn style=background:#6366f1 id=b7>Buka Kamera</button><video id=cm autoplay playsinline style=display:none;width:100%></video>";
+if(m=="catatan")isi.innerHTML="<h3>CATATAN</h3><textarea id=ct rows=4></textarea><button class=btn style=background:#a855f7 id=b8>Simpan</button>";
+if(m=="kalender")isi.innerHTML="<h3>KALENDER</h3><input type=date><p>"+new Date().toLocaleDateString("id-ID")+"</p>";
+if(m=="browser")isi.innerHTML="<h3>BROWSER</h3><input id=ur placeholder=google.com><button class=btn style=background:#ec4899 id=b9>Buka</button>";
+if(m=="keluar")if(confirm("Yakin keluar?"))isi.innerHTML="<h3>Sudah keluar.</h3>";
+let x=id=>document.getElementById(id);
+if(x("b1"))x("b1").onclick=()=>alert("Disimpan!");
+if(x("b2"))x("b2").onclick=()=>galeri();
+if(x("b3"))x("b3").onclick=()=>{x("hs").innerText=x("tb").value==7?"BENER!":"Salah!";};
+if(x("b4"))x("b4").onclick=()=>{x("cb").innerHTML+="<br>Kamu: "+x("ps").value;x("ps").value="";};
+if(x("b5"))x("b5").onclick=()=>{document.body.style.background=document.body.style.background=="white"?"#0f172a":"white";document.body.style.color=document.body.style.color=="black"?"white":"black";};
+if(x("b6"))x("b6").onclick=()=>alert("Profil disimpan!");
+if(x("b7"))x("b7").onclick=async()=>{let v=x("cm");v.style.display="block";v.srcObject=await navigator.mediaDevices.getUserMedia({video:true});};
+if(x("b8")){x("ct").value=localStorage.getItem("ct")||"";x("b8").onclick=()=>{localStorage.setItem("ct",x("ct").value);alert("Tersimpan!");};};
+if(x("b9"))x("b9").onclick=()=>window.open("https://"+x("ur").value);
 }
-function renderGaleri(){
-  let isi=document.getElementById('isi');
-  let list = galeriData.filter(x=> filterAktif=='semua' || x.tipe==filterAktif);
-  let html = `<h3>GALERI HP</h3>
-  <label style="background:#22c55e;padding:10px;border-radius:10px;display:block;text-align:center;font-weight:bold;cursor:pointer">+ UPLOAD GAMBAR / VIDEO / MUSIK<input type=file id=uploadFile accept="image/*,video/*,audio/*" multiple style="display:none" onchange="uploadFile(this)"></label>
-  <p style="font-size:12px;color:#94a3b8">File yang di-upload langsung muncul di bawah & bisa di-download.</p>
-  <div class="tab">
-    <button class="${filterAktif=='semua'?'aktif':''}" onclick="filterAktif='semua';renderGaleri()">Semua</button>
-    <button class="${filterAktif=='gambar'?'aktif':''}" onclick="filterAktif='gambar';renderGaleri()">🖼️ Gambar</button>
-    <button class="${filterAktif=='video'?'aktif':''}" onclick="filterAktif='video';renderGaleri()">🎬 Video</button>
-    <button class="${filterAktif=='musik'?'aktif':''}" onclick="filterAktif='musik';renderGaleri()">🎵 Musik</button>
-  </div><div class="galeri-grid">`;
-  list.forEach((item,i)=>{
-    let media='';
-    if(item.tipe=='gambar') media=`<img src="${item.src}">
+function galeri(){
+let L=G.filter(a=>F=="semua"||a.t==F);
+let h="<h3>GALERI HP</h3><label style=background:#22c55e;padding:12px;border-radius:10px;display:block;text-align:center;font-weight:bold>+ UPLOAD<input type=file id=up accept=image/*,video/*,audio/* multiple style=display:none></label>";
+h+="<div class=tab><button data-f=semua>Semua</button><button data-f=gambar>Gambar</button><button data-f=video>Video</button><button data-f=musik>Musik</button></div><div class=gg>";
+L.forEach(a=>{let md=a.t=="gambar"?"<img src="+a.s+">":a.t=="video"?"<video controls src="+a.s+"></video>":"<audio controls src="+a.s+"></audio>";h+="<div class=it>"+md+"<p>"+a.n+"</p><a href="+a.s+" download>Download</a></div>";});
+isi.innerHTML=h+"</div>";
+document.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{F=b.dataset.f;galeri();});
+document.getElementById("up").onchange=e=>{[...e.target.files].forEach(f=>{let t=f.type.includes("image")?"gambar":f.type.includes("video")?"video":"musik";G.unshift({n:f.name,t:t,s:URL.createObjectURL(f)});});galeri();alert("Upload berhasil!");};
+}
+tampil("galeri");
+</script></body></html>
