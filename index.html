@@ -4,58 +4,76 @@ body{margin:0;background:#0f172a;font-family:Arial,sans-serif;color:white}
 .marquee span{display:inline-block;font-size:28px;font-weight:900;letter-spacing:5px;animation:jalan 8s linear infinite, warna 3s infinite}
 @keyframes jalan{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
 @keyframes warna{0%{color:#f472b6}20%{color:#facc15}40%{color:#4ade80}60%{color:#38bdf8}80%{color:#a78bfa}100%{color:#f472b6}}
-.atas{height:50vh}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}
-button{padding:7px 2px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;font-size:13px}
-button b{font-size:13px;display:block}
-.bawah{height:50vh;border:2px dashed #334155;margin:8px;border-radius:12px;padding:12px;overflow:auto;background:#0f172a}
+button{padding:8px 2px;border:none;border-radius:10px;color:white;font-weight:bold;cursor:pointer;font-size:13px}
+button b{display:block}
+.bawah{border:2px dashed #334155;margin:8px;border-radius:12px;padding:12px;min-height:300px;overflow:auto}
 input,textarea{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:none;box-sizing:border-box}
 .btn{padding:8px 14px;width:auto}
-img,video,audio{width:100%;border-radius:10px}
+.tab{display:flex;gap:6px;margin:10px 0;overflow:auto}
+.tab button{background:#334155;padding:8px 14px;white-space:nowrap}
+.tab button.aktif{background:#22c55e}
+.galeri-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:#1e293b;border-radius:12px;padding:8px;text-align:center}
+.item img,.item video{width:100%;border-radius:8px}
+.item audio{width:100%}
+.item p{font-size:12px;margin:6px 0;word-break:break-all}
+.item a{display:inline-block;background:#f59e0b;color:white;padding:6px 12px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:bold;margin:2px}
+.item button.hapus{background:#ef4444;padding:6px 12px;font-size:12px;margin:2px}
 </style></head><body>
-<div class="atas">
 <div class="marquee"><span>*** C O D O T S ***</span></div>
 <div class="grid">
 <button style="background:#ef4444" onclick="tampil('home')"><b>1</b>HOME</button>
 <button style="background:#f97316" onclick="tampil('hermes')"><b>2</b>FILE HERMES</button>
 <button style="background:#f59e0b" onclick="tampil('download')"><b>3</b>DOWNLOAD</button>
-<button style="background:#eab308" onclick="tampil('musik')"><b>4</b>MUSIK</button>
-<button style="background:#84cc16" onclick="tampil('video')"><b>5</b>VIDEO</button>
-<button style="background:#22c55e" onclick="tampil('galeri')"><b>6</b>GALERI</button>
-<button style="background:#10b981" onclick="tampil('game')"><b>7</b>GAME</button>
-<button style="background:#14b8a6" onclick="tampil('chat')"><b>8</b>CHAT</button>
-<button style="background:#06b6d4" onclick="tampil('setting')"><b>9</b>SETTING</button>
-<button style="background:#3b82f6" onclick="tampil('profil')"><b>10</b>PROFIL</button>
-<button style="background:#6366f1" onclick="tampil('kamera')"><b>11</b>KAMERA</button>
-<button style="background:#a855f7" onclick="tampil('catatan')"><b>12</b>CATATAN</button>
-<button style="background:#d946ef" onclick="tampil('kalender')"><b>13</b>KALENDER</button>
-<button style="background:#ec4899" onclick="tampil('browser')"><b>14</b>BROWSER</button>
-<button style="background:#64748b" onclick="tampil('keluar')"><b>15</b>KELUAR</button>
+<button style="background:#22c55e" onclick="tampil('galeri')"><b>4</b>GALERI</button>
+<button style="background:#10b981" onclick="tampil('game')"><b>5</b>GAME</button>
+<button style="background:#14b8a6" onclick="tampil('chat')"><b>6</b>CHAT</button>
+<button style="background:#06b6d4" onclick="tampil('setting')"><b>7</b>SETTING</button>
+<button style="background:#3b82f6" onclick="tampil('profil')"><b>8</b>PROFIL</button>
+<button style="background:#6366f1" onclick="tampil('kamera')"><b>9</b>KAMERA</button>
+<button style="background:#a855f7" onclick="tampil('catatan')"><b>10</b>CATATAN</button>
+<button style="background:#d946ef" onclick="tampil('kalender')"><b>11</b>KALENDER</button>
+<button style="background:#ec4899" onclick="tampil('browser')"><b>12</b>BROWSER</button>
+<button style="background:#64748b" onclick="tampil('keluar')"><b>13</b>KELUAR</button>
 </div>
-</div>
-<div class="bawah" id="isi">KOSONG - MAU DIISI NANTI</div>
+<div class="bawah" id="isi"></div>
 <script>
+let galeriData = [
+  {nama:'Foto 1 - Pemandangan', tipe:'gambar', src:'https://picsum.photos/400/300?1'},
+  {nama:'Foto 2 - Alam', tipe:'gambar', src:'https://picsum.photos/400/301?2'},
+  {nama:'Video Contoh', tipe:'video', src:'https://www.w3schools.com/html/mov_bbb.mp4'},
+  {nama:'Musik Contoh', tipe:'musik', src:'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'},
+];
+let filterAktif = 'semua';
 function tampil(m){
-let isi=document.getElementById('isi');
-if(m=='home') isi.innerHTML='<h3>HOME</h3><p>Selamat datang di CODOTS! Semua tombol di atas sudah bisa diklik.</p>';
-if(m=='hermes') isi.innerHTML='<h3>FILE HERMES</h3><p>Upload file Python lu:</p><input type=file><button class=btn style="background:#f97316" onclick="alert(\'File disimpan!\')">Simpan</button><p>Contoh file: lagu.py, index.html</p>';
-if(m=='download') isi.innerHTML='<h3>DOWNLOAD</h3><a href="#" style="color:#fbbf24">⬇ Download Lagu</a><br><br><a href="#" style="color:#fbbf24">⬇ Download Aplikasi</a>';
-if(m=='musik') isi.innerHTML='<h3>MUSIK</h3><audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>';
-if(m=='video') isi.innerHTML='<h3>VIDEO</h3><video controls src="https://www.w3schools.com/html/mov_bbb.mp4"></video>';
-if(m=='galeri') isi.innerHTML='<h3>GALERI</h3><img src="https://picsum.photos/400/200"><br><br><img src="https://picsum.photos/400/201">';
-if(m=='game') isi.innerHTML='<h3>GAME Tebak Angka 1-10</h3><input type=number id=tebak placeholder="Masukkan angka"><button class=btn style="background:#10b981" onclick="cek()">Tebak!</button><p id=hasil></p>';
-if(m=='chat') isi.innerHTML='<h3>CHAT</h3><div id=chatBox style="background:#1e293b;padding:10px;border-radius:8px">Halo! Tanya apa?</div><input id=pesan placeholder="Ketik pesan..."><button class=btn style="background:#14b8a6" onclick="kirim()">Kirim</button>';
-if(m=='setting') isi.innerHTML='<h3>SETTING</h3><button class=btn style="background:#06b6d4" onclick="ganti()">Ganti Tema Terang/Gelap</button><p>Nama web: <input value="CODOTS ***"></p>';
-if(m=='profil') isi.innerHTML='<h3>PROFIL</h3><input placeholder="Nama lu"><input placeholder="Umur"><input placeholder="Kota - Bogor"><button class=btn style="background:#3b82f6" onclick="alert(\'Profil disimpan!\')">Simpan</button>';
-if(m=='kamera') isi.innerHTML='<h3>KAMERA</h3><button class=btn style="background:#6366f1" onclick="bukaKamera()">Buka Kamera</button><video id=cam autoplay playsinline style="display:none"></video>';
-if(m=='catatan') isi.innerHTML='<h3>CATATAN</h3><textarea id=cat rows=4 placeholder="Tulis catatan...">'+(localStorage.getItem('catatan')||'')+'</textarea><button class=btn style="background:#a855f7" onclick="localStorage.setItem(\'catatan\',document.getElementById(\'cat\').value);alert(\'Tersimpan!\')">Simpan Catatan</button>';
-if(m=='kalender') isi.innerHTML='<h3>KALENDER</h3><input type=date><p>Hari ini: '+new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</p>';
-if(m=='browser') isi.innerHTML='<h3>BROWSER</h3><input id=url placeholder="Ketik google.com"><button class=btn style="background:#ec4899" onclick="window.open(\'https://\'+document.getElementById(\'url\').value)">Buka</button>';
-if(m=='keluar') if(confirm('Yakin mau keluar?')) isi.innerHTML='<h3>Kamu sudah keluar.</h3><p>Refresh untuk masuk lagi.</p>';
+  let isi=document.getElementById('isi');
+  if(m=='home') isi.innerHTML='<h3>HOME</h3><p>Selamat datang di CODOTS! Menu 4 & 5 sudah digabung ke GALERI.</p>';
+  if(m=='hermes') isi.innerHTML='<h3>FILE HERMES</h3><input type=file><button class=btn style="background:#f97316" onclick="alert(\'File disimpan!\')">Simpan</button>';
+  if(m=='download') isi.innerHTML='<h3>DOWNLOAD</h3><p>Semua file di Galeri bisa di-download. Buka menu Galeri lalu klik tombol Download di bawah file.</p><button class=btn style="background:#f59e0b" onclick="tampil(\'galeri\')">Buka Galeri</button>';
+  if(m=='galeri') renderGaleri();
+  if(m=='game') isi.innerHTML='<h3>GAME Tebak Angka 1-10</h3><input type=number id=tebak placeholder="Masukkan angka"><button class=btn style="background:#10b981" onclick="cek()">Tebak!</button><p id=hasil></p>';
+  if(m=='chat') isi.innerHTML='<h3>CHAT</h3><div id=chatBox style="background:#1e293b;padding:10px;border-radius:8px">Halo! Tanya apa?</div><input id=pesan placeholder="Ketik pesan..."><button class=btn style="background:#14b8a6" onclick="kirim()">Kirim</button>';
+  if(m=='setting') isi.innerHTML='<h3>SETTING</h3><button class=btn style="background:#06b6d4" onclick="ganti()">Ganti Tema Terang/Gelap</button>';
+  if(m=='profil') isi.innerHTML='<h3>PROFIL</h3><input placeholder="Nama lu"><input placeholder="Umur"><input placeholder="Kota - Bogor"><button class=btn style="background:#3b82f6" onclick="alert(\'Profil disimpan!\')">Simpan</button>';
+  if(m=='kamera') isi.innerHTML='<h3>KAMERA</h3><button class=btn style="background:#6366f1" onclick="bukaKamera()">Buka Kamera</button><video id=cam autoplay playsinline style="display:none;width:100%"></video>';
+  if(m=='catatan') isi.innerHTML='<h3>CATATAN</h3><textarea id=cat rows=4>'+(localStorage.getItem('catatan')||'')+'</textarea><button class=btn style="background:#a855f7" onclick="localStorage.setItem(\'catatan\',document.getElementById(\'cat\').value);alert(\'Tersimpan!\')">Simpan</button>';
+  if(m=='kalender') isi.innerHTML='<h3>KALENDER</h3><input type=date><p>Hari ini: '+new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</p>';
+  if(m=='browser') isi.innerHTML='<h3>BROWSER</h3><input id=url placeholder="Ketik google.com"><button class=btn style="background:#ec4899" onclick="window.open(\'https://\'+document.getElementById(\'url\').value)">Buka</button>';
+  if(m=='keluar') if(confirm('Yakin mau keluar?')) isi.innerHTML='<h3>Kamu sudah keluar.</h3><p>Refresh untuk masuk lagi.</p>';
 }
-function cek(){let a=document.getElementById('tebak').value;document.getElementById('hasil').innerText=a==7?'BENER! 🎉':'Salah, coba lagi!';}
-function kirim(){let p=document.getElementById('pesan').value;document.getElementById('chatBox').innerHTML+='<br><b>Kamu:</b> '+p+'<br><b>CODOTS:</b> Siap, noted!';document.getElementById('pesan').value='';}
-function ganti(){document.body.style.background=document.body.style.background=='white'?'#0f172a':'white';document.body.style.color=document.body.style.color=='black'?'white':'black';}
-async function bukaKamera(){let v=document.getElementById('cam');v.style.display='block';let s=await navigator.mediaDevices.getUserMedia({video:true});v.srcObject=s;}
-tampil('home');
-</script></body></html>
+function renderGaleri(){
+  let isi=document.getElementById('isi');
+  let list = galeriData.filter(x=> filterAktif=='semua' || x.tipe==filterAktif);
+  let html = `<h3>GALERI HP</h3>
+  <label style="background:#22c55e;padding:10px;border-radius:10px;display:block;text-align:center;font-weight:bold;cursor:pointer">+ UPLOAD GAMBAR / VIDEO / MUSIK<input type=file id=uploadFile accept="image/*,video/*,audio/*" multiple style="display:none" onchange="uploadFile(this)"></label>
+  <p style="font-size:12px;color:#94a3b8">File yang di-upload langsung muncul di bawah & bisa di-download.</p>
+  <div class="tab">
+    <button class="${filterAktif=='semua'?'aktif':''}" onclick="filterAktif='semua';renderGaleri()">Semua</button>
+    <button class="${filterAktif=='gambar'?'aktif':''}" onclick="filterAktif='gambar';renderGaleri()">🖼️ Gambar</button>
+    <button class="${filterAktif=='video'?'aktif':''}" onclick="filterAktif='video';renderGaleri()">🎬 Video</button>
+    <button class="${filterAktif=='musik'?'aktif':''}" onclick="filterAktif='musik';renderGaleri()">🎵 Musik</button>
+  </div><div class="galeri-grid">`;
+  list.forEach((item,i)=>{
+    let media='';
+    if(item.tipe=='gambar') media=`<img src="${item.src}">
