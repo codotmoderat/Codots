@@ -51,7 +51,7 @@ fetch("https://api.ipify.org?format=json").then(function(r){return r.json()}).th
 document.querySelectorAll(".menu-btn").forEach(function(b){b.addEventListener("click",function(){tampil(b.getAttribute("data-m"))})});
 function simpanGaleri(){try{localStorage.setItem("codots_galeri",JSON.stringify(galeriUpload));localStorage.setItem("codots_hidden",JSON.stringify(hiddenDefault))}catch(e){alert("Memori penuh!")}}
 function tampil(m){
-if(m==="home")isi.innerHTML="<h3>HOME</h3><p>Selamat datang di CODOTS!</p>";
+if
 if(m==="hermes")isi.innerHTML="<h3>FILE HERMES</h3><input type=file><br><button class=btn style=background:#f97316 id=btnHermes>Simpan</button>";
 if(m==="download")isi.innerHTML="<h3>DOWNLOAD</h3><p>Buka Galeri lalu klik Download.</p><button class=btn style=background:#f59e0b id=btnKeGaleri>Buka Galeri</button>";
 if(m==="galeri")renderGaleri();
